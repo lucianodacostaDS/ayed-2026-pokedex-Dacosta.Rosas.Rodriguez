@@ -10,8 +10,7 @@ class Pokemon:
         self.velocidad = velocidad
         self.generacion = generacion
 
-        return 
-        f"#{self.id} {self.nombre} Tipo: {self.tipo} Ataque: {self.ataque} HP: {self.hp} Velocidad: {self.velocidad}"
-
+    def resumen(self):
+        return f"#{self.id} {self.nombre} Tipo: {self.tipo1} Ataque: {self.ataque} HP: {self.hp} Velocidad: {self.velocidad}"
 
     

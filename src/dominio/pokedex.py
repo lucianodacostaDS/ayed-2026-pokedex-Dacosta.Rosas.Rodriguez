@@ -7,18 +7,19 @@ class Pokedex:
         self.evoluciones = {}
 
     def cargar_datos_iniciales(self):
-        self.pokemons.append(Pokemon(1, "Bulbasaur", "Planta/Veneno", 49, 45, 45))
-        self.pokemons.append(Pokemon(2, "Ivysaur", "Planta/Veneno", 62, 60, 60))
-        self.pokemons.append(Pokemon(3, "Venusaur", "Planta/Veneno", 82, 80, 80))
-        self.pokemons.append(Pokemon(4, "Charmander", "Fuego", 52, 39, 65))
-        self.pokemons.append(Pokemon(5, "Charmeleon", "Fuego", 64, 58, 80))
-        self.pokemons.append(Pokemon(6, "Charizard", "Fuego/Volador", 84, 78, 100))
-        self.pokemons.append(Pokemon(7, "Squirtle", "Agua", 48, 44, 43))
-        self.pokemons.append(Pokemon(8, "Wartortle", "Agua", 63, 59, 58))
-        self.pokemons.append(Pokemon(9, "Blastoise", "Agua", 83, 79, 78))
-        self.pokemons.append(Pokemon(25, "Pikachu", "Electrico", 55, 35, 90))
-        self.pokemons.append(Pokemon(26, "Raichu", "Electrico", 90, 60, 110))
-        self.pokemons.append(Pokemon(172, "Pichu", "Electrico", 40, 20, 60))
+    
+        self.pokemons.append(Pokemon( 1, "Bulbasaur", "Planta", "Veneno", 45, 49, 49, 45, 1))
+        self.pokemons.append(Pokemon( 2, "Ivysaur", "Planta", "Veneno", 60, 62, 63, 60, 1))
+        self.pokemons.append(Pokemon( 3, "Venusaur", "Planta", "Veneno", 80, 82, 83, 80, 1))
+        self.pokemons.append(Pokemon( 4, "Charmander", "Fuego", "", 39, 52, 43, 65, 1))
+        self.pokemons.append(Pokemon( 5, "Charmeleon", "Fuego", "", 58, 64, 58, 80, 1))
+        self.pokemons.append(Pokemon( 6, "Charizard", "Fuego", "Volador", 78, 84, 78, 100, 1))
+        self.pokemons.append(Pokemon( 7, "Squirtle", "Agua", "", 44, 48, 65, 43, 1))
+        self.pokemons.append(Pokemon( 8, "Wartortle", "Agua", "", 59, 63, 80, 58, 1))
+        self.pokemons.append(Pokemon( 9, "Blastoise", "Agua", "", 79, 83, 100, 78, 1))
+        self.pokemons.append(Pokemon( 25, "Pikachu", "Electrico", "", 35, 55, 40, 90, 1))
+        self.pokemons.append(Pokemon( 26, "Raichu", "Electrico", "", 60, 90, 55, 110, 1))
+        self.pokemons.append(Pokemon( 172, "Pichu", "Electrico", "", 20, 40, 15, 60, 2))
 
         # id de un Pokémon -> id de su evolución siguiente (filas de evoluciones.txt)
         self.evoluciones = {
