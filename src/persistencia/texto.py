@@ -35,7 +35,7 @@ def cargar_pokedex_texto(ruta=RUTA_TXT):
                 
                 # Validamos que tenga la cantidad de columnas correctas (9)
                 if len(datos) != 9:
-                    continue # O podrías lanzar ArchivoInvalidoError acá
+                    raise ArchivoInvalidoError(f"Línea con {len(datos)} campos (se esperaban 9): {linea}")
                 
                 # Convertimos los datos a los tipos correctos
                 id_ = int(datos[0])
@@ -51,7 +51,9 @@ def cargar_pokedex_texto(ruta=RUTA_TXT):
                 # Creamos el objeto
                 pokemon = Pokemon(id_, nombre, tipo1, tipo2, hp, ataque, defensa, velocidad, generacion)
                 pokemones.append(pokemon)
-                
+
+    except ArchivoInvalidoError:   
+        raise                         
     except Exception as e:
         print(f"Error al leer el archivo de texto: {e}")
         

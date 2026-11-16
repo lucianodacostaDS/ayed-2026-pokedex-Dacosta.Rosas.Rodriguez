@@ -2,7 +2,11 @@ from src.config import TEMA
 from src.dominio.pokedex import Pokedex, cadena_evolucion
 from src.algoritmos.busqueda import busqueda_binaria, busqueda_lineal
 from src.algoritmos.ordenamiento import ordenar_insercion, ordenar_seleccion
+from src.persistencia.texto import cargar_pokedex_texto, guardar_pokedex_texto
+from src.persistencia.binario import guardar_binario, cargar_binario, actualizar_registro
+from src.excepciones import ArchivoInvalidoError
 
+RUTA_BIN = "data/pokedex.bin"
 # Funciones "clave": le dicen a los algoritmos qué mirar de cada Pokémon.
 # El nombre se compara en minúsculas para que "pikachu" y "Pikachu" sean iguales.
 POR_NOMBRE = lambda p: p.nombre.lower()
@@ -92,6 +96,46 @@ def buscar_pokemon(dex):
         print("¡Encontrado!")
         print(resultado.resumen())
 
+
+def menu_archivos(dex):
+    print("\n--- Guardar / cargar archivos ---")
+    print("a) Cargar desde .txt")
+    print("b) Guardar en .txt")
+    print("c) Guardar en binario")
+    print("d) Cargar desde binario")
+    print("e) Cambiar el HP de un Pokémon por posición (acceso directo)")
+    sub = input("> ").strip().lower()
+    
+    try:
+        if sub == "a":
+            
+            dex.pokemons = cargar_pokedex_texto()
+            print(f"Catálogo cargado: {len(dex.pokemons)} Pokémon.")
+        elif sub == "b":
+            
+            
+            guardar_pokedex_texto(dex.pokemons)
+        elif sub == "c":
+            
+            guardar_binario(RUTA_BIN, dex.pokemons)
+        elif sub == "d":
+            
+            dex.pokemons = cargar_binario(RUTA_BIN)
+            print(f"Catálogo cargado desde binario: {len(dex.pokemons)} Pokémon.")
+        elif sub == "e":
+            posicion = int(input("Posición del Pokémon (0 es el primero): "))
+            pokemon = dex.pokemons[posicion]
+            pokemon.hp = int(input(f"Nuevo HP para {pokemon.nombre}: "))
+            actualizar_registro(RUTA_BIN, posicion, pokemon)
+            
+        else:
+            print("Opción inválida.")
+
+    except ArchivoInvalidoError as error:
+        print(f"Archivo inválido: {error}")
+    except (ValueError, IndexError):
+        print("Posición inválida.")
+
 def ordenar_catalogo(dex):
     print("\n--- Ordenar catálogo ---")
     print("Ordenar por: 1. Nombre  2. HP")
@@ -158,7 +202,9 @@ def main():
             ordenar_catalogo(dex)
         elif opcion == "5":
             mostrar_cadena_evolucion(dex)
-        elif opcion in {"6", "7", "8", "9"}:
+        elif opcion == "9":
+            menu_archivos(dex)
+        elif opcion in {"6", "7", "8"}:
             pendiente()
         else:
             print("Opción inválida.")

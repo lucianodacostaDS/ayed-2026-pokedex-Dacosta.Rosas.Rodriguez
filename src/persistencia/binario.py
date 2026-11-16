@@ -76,10 +76,11 @@ def cargar_binario(ruta):
                 p = Pokemon(id_, nombre, tipo1, tipo2, hp, ataque, defensa, velocidad, generacion)
                 items.append(p)
 
-    except ArchivoInvalidoError as e:
-        print(f"Error de archivo inválido: {e}")
+    except ArchivoInvalidoError:                            
+        raise                                              
     except Exception as e:
         print(f"Error inesperado al leer binario: {e}")
+    
 
     return items
 
