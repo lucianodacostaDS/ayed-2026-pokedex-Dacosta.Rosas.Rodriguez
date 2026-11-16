@@ -108,18 +108,13 @@ def menu_archivos(dex):
     
     try:
         if sub == "a":
-            
             dex.pokemons = cargar_pokedex_texto()
             print(f"Catálogo cargado: {len(dex.pokemons)} Pokémon.")
         elif sub == "b":
-            
-            
             guardar_pokedex_texto(dex.pokemons)
-        elif sub == "c":
-            
+        elif sub == "c":    
             guardar_binario(RUTA_BIN, dex.pokemons)
         elif sub == "d":
-            
             dex.pokemons = cargar_binario(RUTA_BIN)
             print(f"Catálogo cargado desde binario: {len(dex.pokemons)} Pokémon.")
         elif sub == "e":
