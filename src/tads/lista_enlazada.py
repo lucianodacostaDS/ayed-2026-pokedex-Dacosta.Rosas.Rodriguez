@@ -1,7 +1,6 @@
 from src.tads.nodo import Nodo
 
 class ListaEnlazada:
-    """TAD lista enlazada simple. No usar list de Python por debajo."""
 
     def __init__(self):
         self.cabeza= None
@@ -52,5 +51,21 @@ class ListaEnlazada:
     def buscar(self, dato):
         raise NotImplementedError
 
+    def eliminar_al_inicio(self):
+        if self.esta_vacia():
+            from src.excepciones import ColeccionVaciaError
+            raise ColeccionVaciaError("La lista está vacía.")
+        
+        dato = self.cabeza.dato
+        self.cabeza = self.cabeza.siguiente
+        self.cantidad -= 1
+        return dato
+
+    def obtener_primero(self):
+        if self.esta_vacia():
+            from src.excepciones import ColeccionVaciaError
+            raise ColeccionVaciaError("La lista está vacía.")
+        return self.cabeza.dato
+        
     def __iter__(self):
         raise NotImplementedError
