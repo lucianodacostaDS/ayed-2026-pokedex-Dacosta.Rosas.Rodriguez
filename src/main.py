@@ -4,11 +4,12 @@ from src.algoritmos.busqueda import busqueda_binaria, busqueda_lineal
 from src.algoritmos.ordenamiento import ordenar_insercion, ordenar_seleccion
 from src.persistencia.texto import cargar_pokedex_texto, guardar_pokedex_texto
 from src.persistencia.binario import guardar_binario, cargar_binario, actualizar_registro
-from src.excepciones import ArchivoInvalidoError
+from src.dominio.equipo import Equipo
+from src.TADs.pila import Pila
+from src.TADs.cola import Cola
+from src.excepciones import ArchivoInvalidoError, ColeccionLlenaError, PilaVaciaError, ColaVaciaError, ColeccionVaciaError
 
 RUTA_BIN = "data/pokedex.bin"
-# Funciones "clave": le dicen a los algoritmos qué mirar de cada Pokémon.
-# El nombre se compara en minúsculas para que "pikachu" y "Pikachu" sean iguales.
 POR_NOMBRE = lambda p: p.nombre.lower()
 POR_HP = lambda p: p.hp
 
@@ -172,6 +173,66 @@ def mostrar_cadena_evolucion(dex):
         nombres.append(dex.buscar(id_en_cadena).nombre)
     print(" → ".join(nombres))
 
+def menu_equipo(dex, equipo):
+    print("\n--- Colección Principal (Equipo) ---")
+    print("1. Agregar Pokémon al equipo")
+    print("2. Listar equipo")
+    sub = input("> ").strip()
+    if sub == "1":
+        id_pokemon = pedir_id()
+        if id_pokemon is None: return
+        pokemon = dex.buscar(id_pokemon)
+        if pokemon is None:
+            print("No existe ese Pokémon.")
+            return
+        try:
+            equipo.agregar(pokemon)
+            print(f"{pokemon.nombre} agregado al equipo.")
+        except ColeccionLlenaError as e:
+            print(f"Error: {e}")
+    elif sub == "2":
+        if equipo.pokemons:
+            equipo.listar()
+        else:
+            print("El equipo está vacío.")
+
+def menu_pila(pila):
+    print("\n--- Historial (Pila) ---")
+    print("1. Agregar acción al historial")
+    print("2. Deshacer última acción (desapilar)")
+    print("3. Ver tope")
+    sub = input("> ").strip()
+    try:
+        if sub == "1":
+            accion = input("Acción a guardar: ")
+            pila.apilar(accion)
+            print("Acción guardada.")
+        elif sub == "2":
+            accion = pila.desapilar()
+            print(f"Deshecho: {accion}")
+        elif sub == "3":
+            print(f"Última acción: {pila.ver_tope()}")
+    except PilaVaciaError as e:
+        print(f"Error: {e}")
+
+def menu_cola(cola):
+    print("\n--- Cola ---")
+    print("1. Encolar Pokémon")
+    print("2. Desencolar Pokémon")
+    print("3. Ver frente")
+    sub = input("> ").strip()
+    try:
+        if sub == "1":
+            nombre = input("Nombre del Pokémon a encolar: ")
+            cola.encolar(nombre)
+            print("Encolado.")
+        elif sub == "2":
+            print(f"Desencolado: {cola.desencolar()}")
+        elif sub == "3":
+            print(f"Frente de la cola: {cola.ver_frente()}")
+    except ColaVaciaError as e:
+        print(f"Error: {e}")
+
 
 def main():
     if TEMA not in TEMAS:
@@ -180,6 +241,10 @@ def main():
 
     dex = Pokedex()
     dex.cargar_datos_iniciales()
+    
+    equipo = Equipo()
+    pila = Pila()
+    cola = Cola()
 
     opcion = None
     while opcion != "0":
@@ -197,13 +262,16 @@ def main():
             ordenar_catalogo(dex)
         elif opcion == "5":
             mostrar_cadena_evolucion(dex)
+        elif opcion == "6":
+            menu_equipo(dex, equipo)
+        elif opcion == "7":
+            menu_pila(pila)
+        elif opcion == "8":
+            menu_cola(cola)
         elif opcion == "9":
             menu_archivos(dex)
-        elif opcion in {"6", "7", "8"}:
-            pendiente()
         else:
             print("Opción inválida.")
-
 
 if __name__ == "__main__":
     main()
