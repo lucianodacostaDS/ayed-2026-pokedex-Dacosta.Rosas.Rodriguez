@@ -1,17 +1,23 @@
+from src.TADs.lista_enlazada import ListaEnlazada
+from src.excepciones import PilaVaciaError
+
 class Pila:
-    """TAD pila implementado sobre ListaEnlazada."""
 
     def __init__(self):
-        raise NotImplementedError
+        self.lista = ListaEnlazada()
 
     def apilar(self, dato):
-        raise NotImplementedError
+        self.lista.insertar_al_inicio(dato)
 
     def desapilar(self):
-        raise NotImplementedError
+        if self.esta_vacia():
+            raise PilaVaciaError("No se puede desapilar: la pila está vacía.")
+        return self.lista.eliminar_al_inicio()
 
     def ver_tope(self):
-        raise NotImplementedError
+        if self.esta_vacia():
+            raise PilaVaciaError("No hay tope: la pila está vacía.")
+        return self.lista.obtener_primero()
 
     def esta_vacia(self):
-        raise NotImplementedError
+        return self.lista.esta_vacia()
