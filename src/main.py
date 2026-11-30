@@ -5,8 +5,8 @@ from src.algoritmos.ordenamiento import ordenar_insercion, ordenar_seleccion
 from src.persistencia.texto import cargar_pokedex_texto, guardar_pokedex_texto
 from src.persistencia.binario import guardar_binario, cargar_binario, actualizar_registro
 from src.dominio.equipo import Equipo
-from src.TADs.pila import Pila
-from src.TADs.cola import Cola
+from src.tads.pila import Pila
+from src.tads.cola import Cola
 from src.excepciones import ArchivoInvalidoError, ColeccionLlenaError, PilaVaciaError, ColaVaciaError, ColeccionVaciaError
 
 RUTA_BIN = "data/pokedex.bin"

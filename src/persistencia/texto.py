@@ -2,7 +2,7 @@ import os
 from src.dominio.pokemon import Pokemon
 from src.excepciones import ArchivoInvalidoError
 
-RUTA_TXT = "DATA/pokedex.txt"
+RUTA_TXT = "data/pokedex.txt"
 
 def cargar_pokedex_texto(ruta=RUTA_TXT):
     """

@@ -23,6 +23,30 @@ En Windows, si `python` no anda: `py -3 -m src.main`.
 
 Solo biblioteca estándar. No hay `requirements.txt` a propósito.
 
+## Qué hace el programa
+
+Pokédex por consola con 12 Pokémon de ejemplo (el catálogo completo de la cátedra, 70, se carga desde `data/pokedex.txt` con la opción 9).
+
+| Opción | Qué hace |
+| --- | --- |
+| 1 | Listar catálogo |
+| 2 | Ver detalle por id |
+| 3 | Buscar: lineal por id o nombre, binaria por nombre (ordena antes) |
+| 4 | Ordenar por nombre o HP, con selección o inserción |
+| 5 | Cadena de evolución (recursiva) |
+| 6 | Equipo (máximo 6 Pokémon): agregar y listar |
+| 7 | Historial (pila): apilar, desapilar, ver tope |
+| 8 | Cola: encolar, desencolar, ver frente |
+| 9 | Guardar / cargar en .txt y binario, y modificar un registro por posición |
+| 0 | Salir |
+
+## Limitaciones
+
+- El iterador propio de `ListaEnlazada` (`__iter__`) no está implementado: la opción 1 lista recorriendo la `list` del catálogo.
+- El equipo (opción 6) guarda los Pokémon en una `list` de Python, no en `ListaEnlazada`, y solo permite agregar y listar: no hay baja ni modificación, y no se guarda en archivo (ABM persistente pendiente).
+- `insertar_ordenado`, `eliminar` y `buscar` de `ListaEnlazada` no están implementados.
+- El protocolo de pruebas P01–P15 se corrió en E4 y E5; no se volvió a correr completo para E6.
+
 ## Entregas
 
 Cada vencimiento se marca con un tag. Ver `GIT.md`.
